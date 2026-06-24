@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria de Identidad Global - UAH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-warm: #fdfaf6;
+            --primary: #c2410c; /* Terracotta */
+            --secondary: #0d9488; /* Teal */
+            --accent: #d97706; /* Golden */
+            --text-main: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+        }
+
+        .mural-sticker {
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .mural-sticker:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .phase-btn.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-orange-100">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🌎</span>
+                <span class="font-bold text-orange-800 hidden sm:block">UAH Global Food Fair</span>
+            </div>
+            <div class="flex gap-4 text-sm font-medium">
+                <a href="#fases" class="hover:text-orange-600 transition">Fases</a>
+                <a href="#evaluacion" class="hover:text-orange-600 transition">Evaluación</a>
+                <a href="#mural" class="hover:text-orange-600 transition">Mural</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 pt-8">
+        <!-- Encabezado Hero -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Feria de Identidad Global</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Un análisis profundo sobre la gastronomía, evolución e interconexión cultural bajo el lente del Mundial 2026. Un proyecto integrador para la Universidad Alejandro de Humboldt.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-6">
+                <div class="p-4 glass-card shadow-sm w-40">
+                    <span class="block text-3xl font-bold text-orange-600">30</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Julio • Evento</span>
+                </div>
+                <div class="p-4 glass-card shadow-sm w-40">
+                    <span class="block text-3xl font-bold text-teal-600">8</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Grupos de 3</span>
+                </div>
+                <div class="p-4 glass-card shadow-sm w-40">
+                    <span class="block text-3xl font-bold text-amber-600">20%</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Nota Final</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección: Fases del Proyecto -->
+        <section id="fases" class="mb-20 scroll-mt-24">
+            <div class="bg-white rounded-3xl p-8 shadow-xl shadow-orange-100/50">
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="p-2 bg-orange-100 rounded-lg">🚀</span>
+                    Ruta Crítica del Proyecto
+                </h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    El éxito de la feria depende de una progresión lógica. Hemos dividido el trabajo en tres hitos fundamentales que transforman una investigación académica en una experiencia de marketing real. Navega por las pestañas para entender tus responsabilidades en cada etapa.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-8 border-b border-gray-100 pb-4">
+                    <button onclick="showPhase(1)" id="btn-p1" class="phase-btn active px-6 py-2 rounded-full text-sm font-semibold transition">Fase 1: Análisis</button>
+                    <button onclick="showPhase(2)" id="btn-p2" class="phase-btn px-6 py-2 rounded-full text-sm font-semibold transition bg-gray-100 text-gray-600">Fase 2: Marketing</button>
+                    <button onclick="showPhase(3)" id="btn-p3" class="phase-btn px-6 py-2 rounded-full text-sm font-semibold transition bg-gray-100 text-gray-600">Fase 3: La Feria</button>
+                </div>
+
+                <div id="phase-content" class="min-h-[250px]">
+                    <!-- Contenido dinámico via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Evaluación y Métricas -->
+        <section id="evaluacion" class="mb-20 scroll-mt-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                        <span class="p-2 bg-teal-100 rounded-lg">📊</span>
+                        Desglose de Puntuación
+                    </h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        La evaluación es integral. No solo cuenta el sabor; premiamos la profundidad de la investigación, el uso inteligente de la tecnología y la capacidad de comunicar una marca cultural coherente.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="font-bold text-teal-600">6%</span>
+                            <span><strong>Análisis Teórico:</strong> Dominio del origen e ingredientes del plato en el contexto de globalización.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-bold text-teal-600">7%</span>
+                            <span><strong>Tecnología:</strong> Identidad visual, uso de códigos QR y estrategias digitales de captación.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-bold text-teal-600">7%</span>
+                            <span><strong>Ejecución:</strong> Montaje del stand, logística, sabor y el "pitch" de ventas final.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="gradingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Mural de Identidad -->
+        <section id="mural" class="mb-20 scroll-mt-24">
+            <div class="bg-[#f2e8cf] p-8 md:p-12 rounded-3xl border-2 border-dashed border-[#bc6c25] relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold text-[#582f0e] mb-4 text-center">Mural: "¿Quiénes somos?"</h2>
+                    <p class="text-[#7f4f24] text-center mb-10 max-w-xl mx-auto italic">
+                        "Durante la feria, este mural físico de papel craft será nuestra zona de interconexión. Haz clic en las etiquetas para ver conceptos de identidad que exploraremos."
+                    </p>
+                    
+                    <div id="mural-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Stickers generados por JS -->
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <div class="inline-block px-6 py-3 bg-white/50 rounded-full border border-[#bc6c25] text-[#582f0e] font-bold">
+                            Actividad Presencial: 30 de Julio • Patio Central UAH
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-gray-500 text-sm py-8 border-t border-gray-100">
+        <p>&copy; 2024 Universidad Alejandro de Humboldt • Formación Cultural</p>
+    </footer>
+
+    <script>
+        // Datos de las Fases
+        const phases = {
+            1: {
+                title: "Análisis y Evolución Histórica",
+                description: "Investigación académica sobre el ADN del plato seleccionado.",
+                items: [
+                    "Selección de país mundialista y plato de calle.",
+                    "Mapeo de ingredientes: Autóctonos vs. Globalizados.",
+                    "Informe breve sobre la evolución del plato."
+                ],
+                color: "orange"
+            },
+            2: {
+                title: "Comunicación y Tecnología",
+                description: "Desarrollo de la marca y herramientas digitales para el stand.",
+                items: [
+                    "Diseño de Logotipo y paleta de colores vibrantes.",
+                    "Creación de Código QR informativo.",
+                    "Estrategia de comunicación visual para el entorno ferial."
+                ],
+                color: "teal"
+            },
+            3: {
+                title: "Interconexión (El Evento)",
+                description: "La puesta en escena final y degustación en la UAH.",
+                items: [
+                    "Montaje de stand y logística de servicio.",
+                    "Pitch de ventas cultural (Explicación del plato).",
+                    "Degustación y feedback de los comensales."
+                ],
+                color: "amber"
+            }
+        };
+
+        // Función para mostrar fases
+        function showPhase(num) {
+            const content = document.getElementById('phase-content');
+            const data = phases[num];
+            
+            // Update Buttons
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-orange-600', 'bg-teal-600', 'bg-amber-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            const activeBtn = document.getElementById(`btn-p${num}`);
+            activeBtn.classList.add('active', 'text-white');
+            if(num == 1) activeBtn.classList.add('bg-orange-600');
+            if(num == 2) activeBtn.classList.add('bg-teal-600');
+            if(num == 3) activeBtn.classList.add('bg-amber-600');
+
+            // Update Content
+            content.innerHTML = `
+                <div class="animate-in fade-in duration-500">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">${data.title}</h3>
+                    <p class="text-gray-500 mb-6 italic">${data.description}</p>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        ${data.items.map((item, index) => `
+                            <div class="p-4 border-l-4 border-${data.color}-500 bg-gray-50 rounded-r-xl">
+                                <span class="block text-xs font-bold text-${data.color}-600 mb-1">REQUERIMIENTO 0${index+1}</span>
+                                <p class="text-sm text-gray-700 leading-snug">${item}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Gráfico de Evaluación
+        function initChart() {
+            const ctx = document.getElementById('gradingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Análisis (6%)', 'Tecnología (7%)', 'Ejecución (7%)', 'Resto del Curso (80%)'],
+                    datasets: [{
+                        data: [6, 7, 7, 80],
+                        backgroundColor: ['#c2410c', '#0d9488', '#d97706', '#e5e7eb'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: { size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ${context.parsed}%`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // Mural Dinámico
+        const identityWords = ["Cultura", "Sazón", "Raíces", "Futuro", "Goles", "Fusión", "Unión", "Esfuerzo", "UAH", "Venezuela", "Tradición", "Innovación"];
+        function initMural() {
+            const container = document.getElementById('mural-container');
+            identityWords.forEach(word => {
+                const div = document.createElement('div');
+                div.className = "mural-sticker p-4 bg-white shadow-md text-center font-bold text-[#582f0e] border-b-4 border-[#bc6c25] rounded";
+                div.style.transform = `rotate(${Math.random() * 6 - 3}deg)`;
+                div.innerHTML = `Soy ${word}`;
+                div.onclick = () => alert(`¡El 30 de Julio podrás escribir tu propia identidad en el papel craft! Concepto: ${word}`);
+                container.appendChild(div);
+            });
+        }
+
+        // Inicialización
+        window.onload = () => {
+            showPhase(1);
+            initChart();
+            initMural();
+        };
+    </script>
+</body>
+</html>
